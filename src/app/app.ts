@@ -92,7 +92,7 @@ export class App {
     {
       icon: '◉',
       name: 'Gas Detector Calibration',
-      description: 'Calibration and testing support for portable and fixed gas detection equipment.'
+      description: 'We support calibration and testing of portable single-gas and multi-gas detectors, as well as fixed gas detection systems aboard vessels.'
     },
     {
       icon: '🔧',
