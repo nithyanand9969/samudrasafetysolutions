@@ -19,12 +19,6 @@ export class App {
 
   protected products = [
     {
-      name: 'Launching Appliances',
-      image: 'https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=900&q=80',
-      description: 'Marine launching arrangements designed for the deployment and recovery of lifeboats and rescue boats.',
-      items: ['Single Arm Davit', 'Platform Gravity Luffing', 'A-Frame']
-    },
-    {
       name: 'Lifeboats',
       image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
       description: 'Emergency evacuation and survival craft options for different vessel types and operational requirements.',
