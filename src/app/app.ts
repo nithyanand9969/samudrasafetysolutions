@@ -1,6 +1,8 @@
 
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+type ToastKind = 'success' | 'warning' | 'error';
 
 @Component({
   selector: 'app-root',
@@ -14,14 +16,45 @@ export class App {
   protected readonly title = signal('Samudra Safety Solutions');
 
   protected readonly sending = signal(false);
-  protected readonly enquiryStatus = signal('');
+  protected readonly toast = signal<{kind: ToastKind; message: string} | null>(null);
+  private searchTimer?: ReturnType<typeof setTimeout>;
+  private toastTimer?: ReturnType<typeof setTimeout>;
+  private readonly destroyRef = inject(DestroyRef);
+  private lastSubmit = -Infinity;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      clearTimeout(this.searchTimer);
+      clearTimeout(this.toastTimer);
+    });
+  }
+
+  protected dismissToast() {
+    clearTimeout(this.toastTimer);
+    this.toast.set(null);
+  }
+
+  private notify(kind: ToastKind, message: string) {
+    if (this.destroyRef.destroyed) return;
+    this.dismissToast();
+    this.toast.set({kind, message});
+    if (kind === 'success') {
+      this.toastTimer = setTimeout(() => this.dismissToast(), 6500);
+    }
+  }
 
   protected async submitEnquiry(event: Event) {
     event.preventDefault();
-    if (this.sending()) return;
+    const now = performance.now();
+    if (this.sending() || now - this.lastSubmit < 750) return;
     const form = event.currentTarget as HTMLFormElement;
+    if (!form.reportValidity()) {
+      this.notify('warning', 'Please check the highlighted field before sending your enquiry.');
+      return;
+    }
+    this.lastSubmit = now;
     this.sending.set(true);
-    this.enquiryStatus.set('');
+    this.dismissToast();
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -32,16 +65,16 @@ export class App {
       const result = await response.json();
       if (response.ok && result.saved === true) {
         form.reset();
-        this.enquiryStatus.set(result.mailed
+        this.notify(result.mailed ? 'success' : 'warning', result.mailed
           ? 'Thank you. Your enquiry has been received. Check your email for your reference number.'
           : 'Your enquiry was saved, but some email notifications could not be sent. For urgent requests, please call us.');
       } else if (response.status === 422 || response.status === 429) {
-        this.enquiryStatus.set(result.message);
+        this.notify('warning', result.message);
       } else {
-        this.enquiryStatus.set('Unable to save your enquiry. Please email info@samudrasafetysolutions.com or call us.');
+        this.notify('error', 'Unable to save your enquiry. Please email info@samudrasafetysolutions.com or call us.');
       }
     } catch {
-      this.enquiryStatus.set('We could not confirm receipt. Please contact us by email or phone.');
+      this.notify('error', 'We could not confirm receipt. Please contact us by email or phone.');
     } finally {
       this.sending.set(false);
     }
@@ -54,6 +87,17 @@ export class App {
   protected readonly categories = ['Gas Detectors', 'UTI', 'Gas Canisters'];
   protected readonly activeCategory = signal('Gas Detectors');
   protected readonly search = signal('');
+  private readonly filterText = signal('');
+
+  protected updateSearch(value: string) {
+    this.search.set(value);
+    clearTimeout(this.searchTimer);
+    if (!value.trim()) {
+      this.filterText.set('');
+      return;
+    }
+    this.searchTimer = setTimeout(() => this.filterText.set(value), 250);
+  }
   protected readonly instruments = [
     ['Honeywell Sensepoint XCD', 'Fixed gas detector', 'Fixed'],
     ['Honeywell Series 3000', 'MKII & MKIII', 'Fixed'],
@@ -75,7 +119,7 @@ export class App {
   ];
 
   protected readonly visibleInstruments = computed(() => {
-    const query = this.search().trim().toLowerCase().replaceAll('₂', '2');
+    const query = this.filterText().trim().toLowerCase().replaceAll('₂', '2');
     return this.instruments.filter(([name, detail, type]) => {
       const category = ['Fixed', 'Portable', 'Sensor'].includes(type) ? 'Gas Detectors' : type;
       return category === this.activeCategory() &&
@@ -85,7 +129,7 @@ export class App {
 
   protected selectCategory(category: string) {
     this.activeCategory.set(category);
-    this.search.set('');
+    this.updateSearch('');
   }
 
   protected enquire(product: string, message: HTMLTextAreaElement, category: HTMLSelectElement) {
@@ -94,7 +138,7 @@ export class App {
       const prefix = 'Please send specifications and a quotation for ' + product + '.';
       message.value = (prefix + '\n' + message.value).trim();
     }
-    this.enquiryStatus.set('');
+    this.dismissToast();
   }
 
   protected products = [

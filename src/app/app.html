@@ -87,7 +87,7 @@
         </div>
         <input #searchField type="search" aria-label="Search current category"
                placeholder="Search products or models" [value]="search()"
-               (input)="search.set(searchField.value)" />
+               (input)="updateSearch(searchField.value)" />
       </div>
       <div class="instruments" [class.single]="activeCategory() !== 'Gas Detectors'">
         @for (item of visibleInstruments(); track item[0]) {
@@ -119,7 +119,7 @@
             <span class="arrow" aria-hidden="true">&nearr;</span>
           </a>
         } @empty {
-          <p role="status">No matching products. <button type="button" (click)="search.set('')">Clear search</button></p>
+          <p role="status">No matching products. <button type="button" (click)="updateSearch('')">Clear search</button></p>
         }
       </div>
       <a class="equipment-link" href="#equipment">Browse life-saving and fire-fighting equipment &darr;</a>
@@ -303,7 +303,7 @@
         </div>
 
         <!-- ENQUIRY FORM -->
-        <form action="/contact.php" method="post" (submit)="submitEnquiry($event)">
+        <form action="/contact.php" method="post" novalidate [attr.aria-busy]="sending()" (submit)="submitEnquiry($event)">
 
           <h3>Send an Enquiry</h3>
 
@@ -389,9 +389,12 @@
 
           <p class="note">We use your details to respond to your enquiry and email you a confirmation.</p>
           <button type="submit" class="btn submit-btn" [disabled]="sending()">
-            {{ sending() ? 'Sending...' : 'Send Enquiry' }}
+            @if (sending()) {
+              <span class="send-spinner" aria-hidden="true"></span> Sending...
+            } @else {
+              Send Enquiry
+            }
           </button>
-          <p role="status" aria-live="polite">{{ enquiryStatus() }}</p>
 
         </form>
 
@@ -448,4 +451,11 @@
   </div>
 </footer>
 
+@if (toast(); as notice) {
+  <div class="enquiry-toast" [attr.data-kind]="notice.kind">
+    <span class="toast-icon" aria-hidden="true">{{ notice.kind === 'success' ? '✓' : '!' }}</span>
+    <p [attr.role]="notice.kind === 'success' ? 'status' : 'alert'">{{ notice.message }}</p>
+    <button type="button" aria-label="Dismiss notification" (click)="dismissToast()">&times;</button>
+  </div>
+}
 <router-outlet />
