@@ -67,6 +67,11 @@ jobs:
           unset SSH_PRIVATE_KEY SSH_KNOWN_HOSTS
           export RSYNC_RSH="ssh -p $SSH_PORT -i $keys/key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/hosts"
           dest="$SSH_USERNAME@$SSH_HOST:$DEPLOY_PATH"
+          # Keep PHP dependencies, database scripts and .env outside public_html.
+          server="$SSH_USERNAME@$SSH_HOST"
+          rsync -rt contact/{backend.php,composer.json,composer.lock,manage.php,schema.sql,test.php} "$server:samudra-contact/"
+          $RSYNC_RSH "$server" 'cd samudra-contact && composer install --no-dev --no-interaction --no-plugins --no-scripts && php test.php && php manage.php setup'
+          rsync -rt contact/contact.php "$dest"
           cd dist/sss_new/browser
           rsync -rt --exclude='/index.html' ./ "$dest"
           rsync -rt index.html "$dest"

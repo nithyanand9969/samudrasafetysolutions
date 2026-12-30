@@ -13,6 +13,40 @@ export class App {
 
   protected readonly title = signal('Samudra Safety Solutions');
 
+  protected readonly sending = signal(false);
+  protected readonly enquiryStatus = signal('');
+
+  protected async submitEnquiry(event: Event) {
+    event.preventDefault();
+    if (this.sending()) return;
+    const form = event.currentTarget as HTMLFormElement;
+    this.sending.set(true);
+    this.enquiryStatus.set('');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        signal: AbortSignal.timeout(45000),
+      });
+      const result = await response.json();
+      if (response.ok && result.saved === true) {
+        form.reset();
+        this.enquiryStatus.set(result.mailed
+          ? 'Thank you. Your enquiry has been received.'
+          : 'Your enquiry was saved, but email delivery is pending. For urgent requests, please call us.');
+      } else if (response.status === 422 || response.status === 429) {
+        this.enquiryStatus.set(result.message);
+      } else {
+        this.enquiryStatus.set('Unable to save your enquiry. Please email info@samudrasafetysolutions.com or call us.');
+      }
+    } catch {
+      this.enquiryStatus.set('We could not confirm receipt. Please contact us by email or phone.');
+    } finally {
+      this.sending.set(false);
+    }
+  }
+
   protected mobileMenuOpen = signal(false);
 
   protected currentYear = new Date().getFullYear();

@@ -251,10 +251,7 @@
         </div>
 
         <!-- ENQUIRY FORM -->
-        <form
-          action="mailto:info@samudrasafetysolutions.com"
-          method="post"
-          enctype="text/plain">
+        <form action="/contact.php" method="post" (submit)="submitEnquiry($event)">
 
           <h3>Send an Enquiry</h3>
 
@@ -264,7 +261,7 @@
               <label for="name">Your Name *</label>
               <input
                 id="name"
-                name="Name"
+                name="Name" maxlength="100"
                 type="text"
                 placeholder="Enter your name"
                 required
@@ -275,7 +272,7 @@
               <label for="company">Company Name</label>
               <input
                 id="company"
-                name="Company"
+                name="Company" maxlength="150"
                 type="text"
                 placeholder="Company name"
               />
@@ -285,7 +282,7 @@
               <label for="email">Email Address *</label>
               <input
                 id="email"
-                name="Email"
+                name="Email" maxlength="254"
                 type="email"
                 placeholder="Enter your email"
                 required
@@ -296,7 +293,7 @@
               <label for="phone">Contact Number</label>
               <input
                 id="phone"
-                name="Phone"
+                name="Phone" maxlength="40"
                 type="tel"
                 placeholder="Enter contact number"
               />
@@ -306,7 +303,7 @@
               <label for="vessel">Vessel Name / Type</label>
               <input
                 id="vessel"
-                name="Vessel"
+                name="Vessel" maxlength="150"
                 type="text"
                 placeholder="Enter vessel name or type"
               />
@@ -331,7 +328,7 @@
 
               <textarea
                 id="message"
-                name="Requirements"
+                name="Requirements" maxlength="4000"
                 placeholder="Please mention product, model, quantity, vessel details or service required..."
                 required>
               </textarea>
@@ -339,13 +336,11 @@
 
           </div>
 
-          <button type="submit" class="btn submit-btn">
-            Prepare Enquiry Email
+          <p class="note">We share your enquiry with Sierra Marine Services to respond to your request.</p>
+          <button type="submit" class="btn submit-btn" [disabled]="sending()">
+            {{ sending() ? 'Sending...' : 'Send Enquiry' }}
           </button>
-
-          <p class="note">
-            Your email app will open with the enquiry details. Review the message and send it to complete your enquiry.
-          </p>
+          <p role="status" aria-live="polite">{{ enquiryStatus() }}</p>
 
         </form>
 

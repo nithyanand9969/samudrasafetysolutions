@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit;
+require __DIR__ . '/backend.php';
+$input = ['Name'=>'Test','Email'=>'test@example.org','Category'=>'Marine Services','Requirements'=>'Inspection'];
+foreach ([['Name'=>' '],['Email'=>'bad'],['Category'=>'unknown'],['Phone'=>[]],
+          ['Name'=>"Bad\nHeader"],['Requirements'=>str_repeat('a',4001)]] as $bad) {
+    try {
+        validateEnquiry($bad + $input);
+        throw new RuntimeException('Invalid input accepted');
+    } catch (InvalidArgumentException $e) {}
+}
+$db = new PDO('sqlite::memory:');
+$db->exec('CREATE TABLE contact_enquiries (id INTEGER PRIMARY KEY, name, company, email, phone,
+    vessel, category, requirements, source_hash, created_at DEFAULT CURRENT_TIMESTAMP, mailed_to_at, mailed_copy_at)');
+$db->sqliteCreateFunction('UTC_TIMESTAMP', fn()=>gmdate('Y-m-d H:i:s'));
+$id = saveEnquiry($db, validateEnquiry($input), 'test');
+$env = ['MAIL_TO'=>'a@example.org','MAIL_COPY'=>'b@example.org','SMTP_HOST'=>'example.org',
+    'SMTP_PORT'=>465,'SMTP_USERNAME'=>'service@example.org','SMTP_PASSWORD'=>'fake'];
+$attempts = [];
+$fake = function($mail) use (&$attempts) {
+    $attempts[] = $mail->getToAddresses()[0][0];
+    if (count($attempts) === 1) throw new RuntimeException('Simulated outage');
+};
+if (sendCopies($db,$env,$id,$fake) || !sendCopies($db,$env,$id,$fake)
+    || $attempts !== ['a@example.org','b@example.org','a@example.org']) {
+    throw new RuntimeException('Delivery tracking failed');
+}
+for ($n=0;$n<4;$n++) saveEnquiry($db,validateEnquiry($input),'test');
+try {
+    saveEnquiry($db,validateEnquiry($input),'test');
+    throw new RuntimeException('Limit not enforced');
+} catch (OverflowException $e) {}
+echo "Validation, persistence, delivery tracking, retry and rate limit passed.\n";
