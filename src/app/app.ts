@@ -19,57 +19,68 @@ export class App {
 
   protected products = [
     {
-      name: 'Lifeboats',
-      image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
-      description: 'Emergency evacuation and survival craft options for different vessel types and operational requirements.',
-      items: ['Cargo Type Lifeboat', 'Tanker Type Lifeboat']
-    },
-    {
-      name: 'Rescue Boats',
-      image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
-      description: 'Rescue craft configurations for emergency response and man-overboard recovery operations.',
-      items: [
-        'Rigid Rescue Boat – Inboard Engine',
-        'Rigid Rescue Boat – Outboard Engine',
-        'Inflatable Rescue Boat',
-        'Fast Rescue Boat'
+      "name": "Lifeboats & Launching Appliances",
+      "image": "images/LifeBoat and its launching applainces.jpg",
+      "description": "We support lifeboats and the launching gear used to lower them from the vessel. We also handle rescue boat enquiries.",
+      "items": [
+        "Cargo and tanker lifeboats",
+        "Launching appliances",
+        "Rigid, inflatable and fast rescue boats"
       ]
     },
     {
-      name: 'Liferafts',
-      image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80',
-      description: 'Marine survival equipment for vessel evacuation, with launching options suited to vessel arrangements.',
-      items: ['Throw-Overboard Type', 'Davit-Launched Type']
+      "name": "Liferafts",
+      "image": "images/Life Rafts.jpg",
+      "description": "Inflatable liferafts provide sheltered flotation for crew after evacuation. Tell us the required capacity and launch arrangement.",
+      "items": [
+        "Throw-overboard liferafts",
+        "Davit-launched liferafts"
+      ]
     },
     {
-      name: 'Fire Extinguishers',
-      image: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=80',
-      description: 'Portable firefighting equipment options for suitable marine and industrial applications.',
-      items: ['DCP Fire Extinguishers', 'CO2 Fire Extinguishers']
+      "name": "Fire-Fighting Appliances",
+      "image": "images/Fire Fighting Applainces.jpg",
+      "description": "We supply and service portable extinguishers for onboard fire stations. Include the extinguisher type and cylinder capacity in your enquiry.",
+      "items": [
+        "Dry chemical powder extinguishers",
+        "Carbon dioxide extinguishers"
+      ]
     },
     {
-      name: 'Fire-Fighting Foam',
-      image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',
-      description: 'PFOS-free firefighting foam options for compatible marine fire protection applications. Verify system compatibility and approvals before selection.',
-      items: ['PFOS-Free Fire-Fighting Foam']
+      "name": "Fire-Fighting Foam",
+      "image": "images/Fire fighting foam.jpg",
+      "description": "For marine foam concentrate enquiries, share the system model, required concentration and quantity so we can check compatibility.",
+      "items": [
+        "PFOS-free fire-fighting foam"
+      ]
     },
     {
-      name: 'Breathing & Escape Equipment',
-      image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
-      description: 'Equipment supporting crew protection and emergency escape readiness onboard vessels.',
-      items: ['SCBA Sets', 'EEBD Sets', 'Immersion Suits']
+      "name": "Breathing & Escape Equipment",
+      "image": "images/Breathing and escape.webp",
+      "description": "We support breathing apparatus for firefighting teams and emergency escape devices for crew.",
+      "items": [
+        "Self-contained breathing apparatus (SCBA)",
+        "Emergency escape breathing devices (EEBD)"
+      ]
     },
     {
-      name: 'Personal Safety Equipment',
-      image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80',
-      description: 'Essential personal safety and rescue products for vessel crew and marine operations.',
-      items: ['Lifebuoys', 'Life Jackets', 'Life Jacket Lights', 'Pyrotechnics']
+      "name": "Personal Safety Equipment",
+      "image": "images/Personal Safety equipment.jpg",
+      "description": "Our range covers personal flotation, recovery and signalling equipment for crew and passengers.",
+      "items": [
+        "Life jackets and lights",
+        "Lifebuoys and immersion suits",
+        "Pyrotechnic signals"
+      ]
     },
     {
-      name: 'Ladders & Gangways',
-      image: 'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=900&q=80',
-      description: 'Marine access equipment to support safe boarding, movement and access arrangements.',
-      items: ['Marine Ladders', 'Gangways']
+      "name": "Ladders & Gangways",
+      "image": "images/Ladders and Gangways.png",
+      "description": "We help match boarding equipment to the vessel and its access points. Include the required length and mounting details.",
+      "items": [
+        "Marine ladders",
+        "Gangways"
+      ]
     }
   ];
 
@@ -92,7 +103,7 @@ export class App {
     {
       icon: '◉',
       name: 'Gas Detector Calibration',
-      description: 'We support calibration and testing of portable single-gas and multi-gas detectors, as well as fixed gas detection systems aboard vessels.'
+      description: 'We test and calibrate portable single-gas and multi-gas detectors and fixed gas detection systems. Include the detector model and the gases it monitors in your enquiry.'
     },
     {
       icon: '🔧',

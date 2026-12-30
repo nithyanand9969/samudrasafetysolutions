@@ -3,7 +3,7 @@
 <div class="topbar">
   <div class="container topbar-content">
     <span>Marine Safety • LSA & FFA Equipment • Technical Services</span>
-    <span>India | info&#64;samudrasafetysolutions.com</span>
+    <span><a href="tel:+918530911502">+91 85309 11502</a> | info&#64;samudrasafetysolutions.com</span>
   </div>
 </div>
 
@@ -12,11 +12,7 @@
   <div class="container nav">
 
     <a class="brand" href="#home" (click)="closeMenu()">
-      <span class="brand-icon">⚓</span>
-      <span class="brand-text">
-        <strong>SAMUDRA</strong>
-        <small>SAFETY SOLUTIONS</small>
-      </span>
+      <img class="brand-logo" src="images/logo.jpeg" alt="Samudra Safety Solutions" />
     </a>
 
     <button
@@ -142,9 +138,12 @@
         @for (service of services; track service.name) {
           <div class="service-card">
 
-            <div class="service-icon">
-              {{ service.icon }}
-            </div>
+            @if (service.name === 'Gas Detector Calibration') {
+              <img class="calibration-photo" src="images/Calibration Services.jpg"
+                   alt="Gas detectors, calibration cylinders and test instruments" loading="lazy" />
+            } @else {
+              <div class="service-icon">{{ service.icon }}</div>
+            }
 
             <h3>{{ service.name }}</h3>
 
@@ -163,43 +162,32 @@
 
       <div class="about-wrap">
 
-        <div class="about-image"></div>
+        <img class="about-image" src="images/Life Rafts.jpg" alt="Covered liferaft at sea" loading="lazy" />
 
         <div class="about-copy">
 
           <span class="eyebrow">ABOUT SAMUDRA SAFETY SOLUTIONS</span>
 
           <h2>
-            Supporting Safer & More Reliable Marine Operations
+            About Us
           </h2>
 
           <p>
-            Samudra Safety Solutions is a marine instrumentation
-            and technical services company serving the maritime,
-            shipping and offshore sectors. We focus on supporting
-            customers with marine equipment solutions, calibration,
-            gas detection, instrumentation and technical assistance.
+            Samudra Safety Solutions is a newly established marine safety service
+            company. Our team brings over 10 years of individual industry experience
+            gained through hands-on work with established marine safety organisations.
           </p>
 
           <p>
-            Our product portfolio includes Life-Saving Appliances
-            (LSA), Fire-Fighting Appliances (FFA) and other marine
-            safety equipment for cargo vessels, tankers, commercial
-            ships and offshore applications.
+            We specialise in Life-Saving Appliances (LSA) and Fire-Fighting
+            Appliances (FFA). We inspect, service, maintain and test marine
+            safety equipment and provide certification support.
           </p>
 
           <p>
-            We aim to build long-term customer relationships through
-            responsive service, dependable product information and
-            a commitment to quality and safety.
+            We are committed to reliable, efficient service that meets applicable
+            international maritime regulations and industry standards.
           </p>
-
-          <div class="checks">
-            <span>Marine industry focus</span>
-            <span>LSA & FFA product range</span>
-            <span>Technical support</span>
-            <span>Customer-focused approach</span>
-          </div>
 
           <a href="#contact" class="btn about-btn">
             Contact Us
@@ -238,13 +226,12 @@
 
           <div class="contact-item">
             <strong>Address</strong>
-            <span>[Add Samudra Safety Solutions business address]</span>
+            <span>A106, Swaroop Orchid, Ganesh Nagar,<br />Badlapur West 421503, Maharashtra, India</span>
           </div>
 
           <div class="contact-item">
             <strong>Phone</strong>
-            <span>[Your contact number]</span>
-            <span>[Alternative contact number]</span>
+            <a href="tel:+918530911502">+91 85309 11502</a>
           </div>
 
           <div class="contact-item">
@@ -353,12 +340,11 @@
           </div>
 
           <button type="submit" class="btn submit-btn">
-            Submit Enquiry
+            Prepare Enquiry Email
           </button>
 
           <p class="note">
-            This demo form opens the visitor's email application.
-            Connect it to a hosting form handler or CRM for live submissions.
+            Your email app will open with the enquiry details. Review the message and send it to complete your enquiry.
           </p>
 
         </form>
@@ -408,8 +394,7 @@
 
     <div class="copyright">
       © {{ currentYear }} Samudra Safety Solutions.
-      All rights reserved. | Product images and specifications
-      should be verified before publication.
+      All rights reserved.
     </div>
 
   </div>
