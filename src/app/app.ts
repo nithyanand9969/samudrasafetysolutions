@@ -33,8 +33,8 @@ export class App {
       if (response.ok && result.saved === true) {
         form.reset();
         this.enquiryStatus.set(result.mailed
-          ? 'Thank you. Your enquiry has been received.'
-          : 'Your enquiry was saved, but email delivery is pending. For urgent requests, please call us.');
+          ? 'Thank you. Your enquiry has been received. Check your email for your reference number.'
+          : 'Your enquiry was saved, but some email notifications could not be sent. For urgent requests, please call us.');
       } else if (response.status === 422 || response.status === 429) {
         this.enquiryStatus.set(result.message);
       } else {
@@ -179,11 +179,6 @@ export class App {
       icon: '◎',
       name: 'Marine Instrument Calibration',
       description: 'Calibration support for pressure, temperature and other marine instrumentation, according to service capability.'
-    },
-    {
-      icon: '◉',
-      name: 'Gas Detector Calibration',
-      description: 'We test and calibrate portable single-gas and multi-gas detectors and fixed gas detection systems. Include the detector model and the gases it monitors in your enquiry.'
     },
     {
       icon: '🔧',

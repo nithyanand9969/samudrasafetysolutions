@@ -71,6 +71,43 @@ function saveEnquiry(PDO $db, array $fields, string $source): int
     return (int)$db->lastInsertId();
 }
 
+function acknowledgement(PHPMailer $mail, array $row): void
+{
+    $reference = sprintf('SSS-%06d', $row['id']);
+    $name = htmlspecialchars($row['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $category = htmlspecialchars($row['category'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $site = 'https://samudrasafetysolutions.com';
+    $mail->addAddress($row['email']);
+    $mail->Subject = "Thank you for contacting Samudra Safety Solutions | $reference";
+    $mail->addCustomHeader('Auto-Submitted', 'auto-replied');
+    $mail->isHTML(true);
+    $mail->Body = <<<HTML
+    <!doctype html>
+    <html lang="en"><body style="margin:0;background:#edf4f7;font:16px/1.6 Arial,sans-serif;color:#092b45">
+    <div style="max-width:560px;margin:24px auto;background:#fff;border-top:5px solid #ed9228">
+      <div style="padding:24px 28px 0">
+        <img src="$site/images/logo.jpeg" width="80" alt="Samudra Safety Solutions">
+        <h1 style="font-size:25px;line-height:1.25">We received your enquiry</h1>
+        <p>Dear $name,</p>
+        <p>Thank you for contacting Samudra Safety Solutions. Our team will review your requirements and get back to you shortly.</p>
+        <div style="padding:16px;background:#edf6fa;border-left:3px solid #087ca7">
+          Enquiry reference <strong>$reference</strong><br>Category <strong>$category</strong>
+        </div>
+        <p>To add more details, reply to this email and keep the reference in the subject line.</p>
+        <p>Best regards,<br><strong>Samudra Safety Solutions</strong></p>
+      </div>
+      <div style="padding:18px 28px;background:#092b45;font-size:14px">
+        <a style="color:white" href="tel:+918530911502">+91 85309 11502</a><br>
+        <a style="color:#93def2" href="$site">samudrasafetysolutions.com</a>
+      </div>
+    </div></body></html>
+    HTML;
+    $mail->AltBody = "Dear {$row['name']},\n\nThank you for contacting Samudra Safety Solutions. "
+        . "We received your enquiry and will get back to you shortly.\n\n"
+        . "Enquiry reference $reference\nCategory {$row['category']}\n\n"
+        . "Best regards,\nSamudra Safety Solutions\n+91 85309 11502\n$site";
+}
+
 function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bool
 {
     $query = $db->prepare('SELECT * FROM contact_enquiries WHERE id = ?');
@@ -84,7 +121,8 @@ function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bo
         $body .= ucfirst($key) . ': ' . $row[$key] . "\n";
     }
     $ok = true;
-    foreach (['MAIL_TO'=>'mailed_to_at','MAIL_COPY'=>'mailed_copy_at'] as $recipient=>$column) {
+    $deliveries = ['MAIL_TO'=>'mailed_to_at','MAIL_COPY'=>'mailed_copy_at','customer'=>'acknowledged_at'];
+    foreach ($deliveries as $recipient=>$column) {
         if ($row[$column] !== null) continue;
         try {
             $mail = new PHPMailer(true);
@@ -98,10 +136,14 @@ function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bo
             $mail->Timeout = 8;
             $mail->CharSet = 'UTF-8';
             $mail->setFrom($env['SMTP_USERNAME'], 'Samudra Safety Solutions');
-            $mail->addReplyTo($row['email'], $row['name']);
-            $mail->addAddress($env[$recipient]);
-            $mail->Subject = "Marine enquiry #$id - " . $row['category'];
-            $mail->Body = $body;
+            if ($recipient === 'customer') {
+                acknowledgement($mail, $row);
+            } else {
+                $mail->addReplyTo($row['email'], $row['name']);
+                $mail->addAddress($env[$recipient]);
+                $mail->Subject = sprintf('Marine enquiry SSS-%06d - %s', $id, $row['category']);
+                $mail->Body = $body;
+            }
             if ($deliver) {
                 $deliver($mail);
             } else {
