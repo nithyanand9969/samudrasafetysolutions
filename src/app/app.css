@@ -1,33 +1,3 @@
-
-:root {
-  --navy: #092b45;
-  --blue: #087ca7;
-  --cyan: #19a6c9;
-  --orange: #f29b38;
-  --ink: #183247;
-  --muted: #607486;
-  --light: #f2f7fa;
-  --white: #fff;
-  --shadow: 0 12px 32px rgba(9,43,69,.10);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 86px;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--ink);
-  line-height: 1.65;
-  background: white;
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -101,7 +71,7 @@ nav {
 nav a {
   font-size: 14px;
   font-weight: 700;
-  color: #28465b;
+  color: #000;
 }
 
 nav a:hover {
@@ -207,14 +177,14 @@ section {
   margin: 0 auto 42px;
 }
 
-.section-head .eyebrow {
-  color: var(--blue);
+.section-head .eyebrow, .catalog-heading .eyebrow, .about-copy .eyebrow {
+  color: #000;
 }
 
 .section-head h2 {
   font-size: clamp(28px, 3.5vw, 40px);
   line-height: 1.2;
-  color: var(--navy);
+  color: #000;
   margin: 10px 0 14px;
 }
 
@@ -259,7 +229,7 @@ section {
 }
 
 .card-body h3 {
-  color: var(--navy);
+  color: #000;
   margin: 0 0 9px;
   font-size: 20px;
 }
@@ -283,8 +253,8 @@ section {
 
 .product-list {
   margin: 13px 0;
-  padding-left: 18px;
-  color: #526b7d;
+  padding-left: 0;
+  color: #000;
   font-size: 14px;
 }
 
@@ -335,7 +305,7 @@ section {
 
 .service-card h3 {
   margin: 0 0 8px;
-  color: var(--navy);
+  color: #000;
   font-size: 18px;
 }
 
@@ -363,33 +333,12 @@ section {
 .about-copy h2 {
   font-size: clamp(28px, 3.5vw, 40px);
   line-height: 1.2;
-  color: var(--navy);
+  color: #000;
   margin: 10px 0 14px;
 }
 
 .about-copy p {
   color: var(--muted);
-}
-
-.checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 22px;
-  margin-bottom: 25px;
-}
-
-.checks span {
-  font-weight: 700;
-  color: #294b60;
-  font-size: 14px;
-}
-
-.checks span::before {
-  content: "✓";
-  color: #0b9b83;
-  font-weight: 900;
-  margin-right: 8px;
 }
 
 .about-btn {
@@ -455,7 +404,7 @@ form {
 
 form h3 {
   margin-top: 0;
-  color: var(--navy);
+  color: #000;
 }
 
 .form-grid {
@@ -468,7 +417,7 @@ label {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #36566b;
+  color: #000;
   margin-bottom: 5px;
 }
 
@@ -501,7 +450,7 @@ textarea {
 
 .note {
   font-size: 12px;
-  color: #718493;
+  color: #000;
   margin-top: 12px;
 }
 
@@ -515,7 +464,7 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.3fr .8fr 1fr 1.2fr;
   gap: 30px;
 }
 
@@ -548,6 +497,10 @@ footer a:hover {
   color: #9db2bf;
 }
 
+@media(max-width: 950px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
 /* TABLET */
 
 @media(max-width: 850px) {
@@ -578,7 +531,6 @@ footer a:hover {
 }
 
 /* MOBILE */
-
 @media(max-width: 650px) {
   .topbar-content {
     justify-content: center;
@@ -594,7 +546,7 @@ footer a:hover {
   nav {
     display: none;
     position: absolute;
-    top: 76px;
+    top: 100%;
     left: 0;
     right: 0;
     background: white;
@@ -642,7 +594,5 @@ footer a:hover {
     grid-column: auto;
   }
 
-  .checks {
-    grid-template-columns: 1fr;
-  }
+
 }
