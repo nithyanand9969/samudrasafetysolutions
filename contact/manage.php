@@ -2,7 +2,12 @@
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit;
 require __DIR__ . '/backend.php';
-$env = config();
+try {
+    $env = config();
+} catch (RuntimeException $error) {
+    fwrite(STDERR, $error->getMessage() . PHP_EOL);
+    exit(1);
+}
 $db = database($env);
 if (($argv[1] ?? '') === 'setup') {
     $db->exec(file_get_contents(__DIR__ . '/schema.sql'));

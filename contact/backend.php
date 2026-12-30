@@ -8,11 +8,15 @@ require_once __DIR__ . '/vendor/autoload.php';
 function config(): array
 {
     $env = parse_ini_file(__DIR__ . '/.env', false, INI_SCANNER_RAW);
+    $missing = [];
     foreach (['DB_HOST','DB_PORT','DB_NAME','DB_USER','DB_PASSWORD','SMTP_HOST',
               'SMTP_PORT','SMTP_USERNAME','SMTP_PASSWORD','MAIL_TO','MAIL_COPY'] as $key) {
         if (($env[$key] ?? '') === '') {
-            throw new RuntimeException("Missing setting $key");
+            $missing[] = $key;
         }
+    }
+    if ($missing) {
+        throw new RuntimeException('Missing settings in samudra-contact/.env: ' . implode(', ', $missing));
     }
     return $env;
 }
@@ -105,7 +109,9 @@ function sendCopies(PDO $db, array $env, int $id, ?callable $deliver = null): bo
             }
             $db->prepare("UPDATE contact_enquiries SET $column = UTC_TIMESTAMP() WHERE id = ?")->execute([$id]);
         } catch (Throwable $e) {
-            error_log("Contact delivery failed for #$id ($recipient)");
+            if ($deliver === null) {
+                error_log("Contact delivery failed for #$id ($recipient)");
+            }
             $ok = false;
         }
     }
