@@ -97,26 +97,50 @@ nav a:hover {
 /* HERO */
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   color: white;
-  background:
-    linear-gradient(
-      100deg,
-      rgba(4,28,46,.94),
-      rgba(4,54,78,.76)
-    ),
-    url('/images/LifeBoat and its launching applainces.jpg')
-    center/cover;
+  background: radial-gradient(ellipse at 80% 50%, #09576b 0, transparent 52%),
+    linear-gradient(105deg, #041729 10%, #063449);
+}
 
-  min-height: 560px;
-  display: flex;
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#a4faff10 1px, transparent 1px),
+    linear-gradient(90deg,#a4faff10 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg,transparent,black);
+}
+.hero::after {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: auto -30% -110px;
+  height: 245px;
+  background: repeating-radial-gradient(ellipse at center,transparent 0 13px,#6beaf53b 14px,transparent 15px 21px);
+  transform: perspective(430px) rotateX(58deg) rotateZ(-6deg);
+  mask-image: linear-gradient(transparent,black);
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
   align-items: center;
+  gap: 3%;
 }
-
-.hero-content {
-  max-width: 720px;
-  padding: 90px 0;
+section.hero { padding: 42px 0; }
+.hero-content { padding: 44px 0; }
+.hero .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  margin: 0 10px 4px 0;
+  background: var(--orange);
 }
-
 .eyebrow {
   color: #7ed9ee;
   font-size: 13px;
@@ -206,9 +230,7 @@ section {
   transition: transform .3s;
 }
 
-.product-card:hover {
-  transform: translateY(-5px);
-}
+
 
 .product-card img {
   width: 100%;
@@ -481,6 +503,16 @@ textarea {
   }
 }
 
+@media(max-width: 760px) {
+  .hero .container { grid-template-columns: 1fr; gap: 24px; }
+  .hero-content { padding: 0; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .hero p { font-size: 16px; margin: auto; }
+  .hero .eyebrow { font-size: 11px; letter-spacing: 1.3px; }
+  .hero-actions a { padding: 11px 12px; font-size: 14px; }
+  app-marine-scene { max-width: 355px; }
+}
+
 /* MOBILE */
 @media(max-width: 650px) {
   .topbar-content {
@@ -517,14 +549,6 @@ textarea {
 
   .nav-cta {
     text-align: center;
-  }
-
-  .hero {
-    min-height: 510px;
-  }
-
-  .hero-content {
-    padding: 65px 0;
   }
 
   section {

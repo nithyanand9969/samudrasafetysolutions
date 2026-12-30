@@ -183,3 +183,38 @@ input::placeholder, textarea::placeholder { color: #484848; }
 .enquiry-toast button { width: 40px; height: 40px; font-size: 24px; }
 .enquiry-toast button:hover { background: #edf4f8; }
 @media (prefers-reduced-motion: reduce) { .send-spinner { animation: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > * { animation: deck-in .72s cubic-bezier(.2,.75,.2,1) backwards; }
+  .hero-content h1 { animation-delay: .07s; }
+  .hero-content p { animation-delay: .14s; }
+  .hero-actions { animation-delay: .21s; }
+  @supports (animation-timeline: view()) {
+    .section-head, .catalog-heading, .about-wrap, .footer-intro, .footer-grid {
+      animation: deck-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+@keyframes deck-in {
+  from { opacity: .2; transform: perspective(960px) translateY(22px) rotateX(-7deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main [marineTilt] {
+    transition: transform .22s ease-out, box-shadow .28s, border-color .28s;
+    transform-style: preserve-3d;
+  }
+  main [marineTilt]:hover {
+    transform: perspective(950px) translateY(-5px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    box-shadow: 0 18px 35px -10px #092b4538;
+    border-color: #69b4ca;
+  }
+  .instrument-icon, .service-icon, .product-card img, .hero-actions a, .footer-brand img {
+    transition: transform .32s ease-out;
+  }
+  .instrument:hover .instrument-icon, .service-card:hover .service-icon { transform: translateZ(20px) rotate(-5deg); }
+  .product-card:hover img { transform: scale(1.045); }
+  .hero-actions a:hover, .footer-brand:hover img { transform: perspective(500px) translateY(-3px) rotateX(6deg); }
+}

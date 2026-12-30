@@ -1,5 +1,7 @@
 
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { MarineTilt } from './marine-tilt';
+import { MarineScene } from './marine-scene';
 import { RouterOutlet } from '@angular/router';
 
 type ToastKind = 'success' | 'warning' | 'error';
@@ -7,7 +9,7 @@ type ToastKind = 'success' | 'warning' | 'error';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MarineScene, MarineTilt],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

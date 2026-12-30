@@ -64,6 +64,7 @@
         </div>
 
       </div>
+      <app-marine-scene />
     </div>
   </section>
 
@@ -91,7 +92,7 @@
       </div>
       <div class="instruments" [class.single]="activeCategory() !== 'Gas Detectors'">
         @for (item of visibleInstruments(); track item[0]) {
-          <a class="instrument" href="#contact" (click)="enquire(item[0], messageField, categoryField)"
+          <a marineTilt class="instrument" href="#contact" (click)="enquire(item[0], messageField, categoryField)"
              [attr.aria-label]="'Enquire about ' + item[0]">
             <span class="instrument-icon" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
@@ -142,7 +143,7 @@
       <div class="product-grid">
 
         @for (product of products; track product.name) {
-          <article class="product-card">
+          <article marineTilt class="product-card">
 
             <img
               [src]="product.image"
@@ -194,7 +195,7 @@
       <div class="service-grid">
 
         @for (service of services; track service.name) {
-          <div class="service-card">
+          <div marineTilt class="service-card">
 
             <div class="service-icon" aria-hidden="true">{{ service.icon }}</div>
 

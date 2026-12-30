@@ -1,0 +1,58 @@
+:host {
+  position: relative;
+  display: block;
+  width: min(100%, 530px);
+  aspect-ratio: 1;
+  justify-self: center;
+  isolation: isolate;
+  background: radial-gradient(closest-side, #1494ab70, #1fcbd811 80%, transparent);
+}
+canvas, .compass, .static-ring { position: absolute; }
+canvas { inset: 0; width: 100%; height: 100%; filter: drop-shadow(8px 24px 20px #00152699); }
+.compass {
+  inset: 5%;
+  border: 1px solid #9ceaff45;
+  border-radius: 50%;
+  color: #b5edf9;
+  font: 11px/1 monospace;
+}
+.compass::before, .compass::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  inset: 1%;
+  mask: radial-gradient(closest-side, transparent 96%, black 96%);
+  background: repeating-conic-gradient(#a2ebff75 0 .28deg, transparent .28deg 3deg);
+}
+.compass::after {
+  mask: radial-gradient(closest-side, transparent 93%, black 93%);
+  background: repeating-conic-gradient(#ffd295 0 .48deg, transparent .48deg 30deg);
+}
+.compass span { position: absolute; transform: translate(-50%,-50%); }
+.compass span:nth-child(1) { top: -3%; left: 50%; }
+.compass span:nth-child(2) { top: 50%; left: 103%; }
+.compass span:nth-child(3) { top: 103%; left: 50%; }
+.compass span:nth-child(4) { top: 50%; left: -3%; }
+.static-ring {
+  inset: 14%;
+  border-radius: 50%;
+  transform: perspective(850px) rotateY(-20deg) rotateZ(-9deg);
+  background: radial-gradient(closest-side, transparent 50%, #00152877 51%, transparent 65%, #ffffff55 78%, #0004 99%),
+    repeating-conic-gradient(from 32deg, #fff 0 26deg, #ff6416 26deg 90deg);
+  mask: radial-gradient(closest-side, transparent 49%, black 50%);
+}
+:host(.rendered) .static-ring { display: none; }
+button {
+  position: absolute;
+  right: 0;
+  bottom: 2%;
+  background: #041d32b3;
+  color: #fff;
+  border: 1px solid #b5edf985;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+button:hover, button:focus-visible { background: #124b62; outline-color: #ffb557; }
