@@ -1,4 +1,4 @@
-name: Build and Deploy Angular to cPanel
+name: Build and deploy Angular to StackCP
 
 on:
   push:
@@ -7,9 +7,18 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: samudra-production
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
 
     steps:
       # 1. Checkout source code
@@ -20,7 +29,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       # 3. Install dependencies
@@ -37,16 +46,27 @@ jobs:
           ls -la dist/sss_new/browser/
           test -f dist/sss_new/browser/index.html
 
-      # 6. Deploy to cPanel using SSH/SCP
-      - name: Deploy to cPanel public_html
-        uses: appleboy/scp-action@v1
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-          port: 22
-          source: 'dist/sss_new/browser/*'
-          target: 'public_html/'
-          strip_components: 3
-          overwrite: true
+          test -s dist/sss_new/browser/images/logo.jpeg
+
+      - name: Publish to StackCP over SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          [[ "$SSH_PORT" == 22 && "$DEPLOY_PATH" == public_html/ ]]
+          umask 077
+          keys=$(mktemp -d)
+          trap 'rm -f "$keys/key" "$keys/hosts"; rmdir "$keys"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > "$keys/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > "$keys/hosts"
+          unset SSH_PRIVATE_KEY SSH_KNOWN_HOSTS
+          export RSYNC_RSH="ssh -p $SSH_PORT -i $keys/key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$keys/hosts"
+          dest="$SSH_USERNAME@$SSH_HOST:$DEPLOY_PATH"
+          cd dist/sss_new/browser
+          rsync -rt --exclude='/index.html' ./ "$dest"
+          rsync -rt index.html "$dest"
