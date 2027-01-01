@@ -198,7 +198,7 @@ section {
   color: #000;
 }
 
-.section-head h2 {
+.section-head :is(h1,h2) {
   font-size: clamp(28px, 3.5vw, 40px);
   line-height: 1.2;
   color: #000;
@@ -350,7 +350,7 @@ section {
   border-radius: 12px;
 }
 
-.about-copy h2 {
+.about-copy h1 {
   font-size: clamp(28px, 3.5vw, 40px);
   line-height: 1.2;
   color: #000;
@@ -570,3 +570,7 @@ textarea {
 
 
 }
+
+nav a.active { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.page-action { text-align: center; margin-top: 32px; }
+main { min-height: 55vh; }

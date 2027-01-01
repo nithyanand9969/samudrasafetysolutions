@@ -1,4 +1,9 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { routes } from './app.routes';
+import { ContactPage } from './contact';
+import { ProductsPage } from './products';
+import { HomePage } from './home';
 import { App } from './app';
 import { vi } from 'vitest';
 
@@ -10,6 +15,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes)],
     })
       .compileComponents();
   });
@@ -21,7 +27,7 @@ describe('App', () => {
   });
 
   it('filters instruments and adds the selected model to an enquiry', () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(ProductsPage);
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     const search = root.querySelector<HTMLInputElement>('input[type=search]')!;
@@ -38,9 +44,7 @@ describe('App', () => {
     fixture.detectChanges();
     const results = root.querySelectorAll<HTMLAnchorElement>('.instrument');
     expect(results.length).toBe(1);
-    results[0].dispatchEvent(new MouseEvent('click'));
-    expect(root.querySelector<HTMLTextAreaElement>('#message')!.value).toContain('GX-3R Pro');
-    expect(root.querySelector<HTMLSelectElement>('#category')!.value).toBe('Calibration & Instrumentation');
+    expect(results[0].getAttribute('href')).toContain('product=Riken%20Keiki%20GX-3R%20Pro');
     const filters = root.querySelectorAll<HTMLButtonElement>('.filters button');
     filters[1].click();
     fixture.detectChanges();
@@ -51,8 +55,29 @@ describe('App', () => {
     expect(root.querySelector('.instrument')?.textContent).toContain('Gas canisters');
   });
 
-  it('shows progress, sends once and clears the success toast', async () => {
+  it('opens separate pages and carries the selected product into the enquiry', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const root = fixture.nativeElement as HTMLElement;
+    for (const path of ['/', '/services', '/about', '/products?category=UTI']) {
+      await router.navigateByUrl(path);
+      fixture.detectChanges();
+      expect(root.querySelectorAll('main h1').length).toBe(1);
+      expect(root.querySelector('form')).toBeNull();
+    }
+    await fixture.whenStable();
+    expect(root.querySelector('nav [aria-current="page"]')?.textContent).toBe('Products');
+    const link = root.querySelector<HTMLAnchorElement>('.instrument')!;
+    expect(link.textContent).toContain('UTI gauges');
+    await router.navigateByUrl(link.getAttribute('href')!);
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLTextAreaElement>('#message')!.value).toContain('UTI gauges');
+    expect(root.querySelector<HTMLSelectElement>('#category')!.value).toBe('Calibration & Instrumentation');
+  });
+
+  it('shows progress, sends once and clears the success toast', async () => {
+    const fixture = TestBed.createComponent(ContactPage);
     fixture.detectChanges();
     const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
     vi.spyOn(form, 'reportValidity').mockReturnValue(true);
@@ -76,7 +101,7 @@ describe('App', () => {
   });
 
   it('shows a dismissible alert on failure and preserves the enquiry', async () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(ContactPage);
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     const form = root.querySelector('form')!;
@@ -95,7 +120,7 @@ describe('App', () => {
   });
 
   it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('Marine Safety Equipment & Services');

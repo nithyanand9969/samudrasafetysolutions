@@ -1,0 +1,93 @@
+<section id="products" class="catalog">
+  <div class="container">
+    <div class="catalog-heading">
+      <div>
+        <span class="eyebrow">OUR PRODUCTS</span>
+        <h1>Gas Detectors, UTI &amp; Gas Canisters</h1>
+        <p>For marine and industrial applications</p>
+      </div>
+      <a routerLink="/contact" class="btn">Contact for Product Enquiry &rarr;</a>
+    </div>
+    <div class="catalog-tools">
+      <div class="filters" role="group" aria-label="Product categories">
+        @for (category of categories; track category) {
+          <button type="button" [attr.aria-pressed]="category === activeCategory()"
+                  (click)="selectCategory(category)">{{ category }}</button>
+        }
+      </div>
+      <input #searchField type="search" aria-label="Search current category"
+             placeholder="Search products or models" [value]="search()"
+             (input)="updateSearch(searchField.value)" />
+    </div>
+    <div class="instruments">
+      @for (item of visibleInstruments(); track item.name) {
+        <a marineTilt class="instrument" routerLink="/contact"
+           [queryParams]="{product: item.name}"
+           [attr.aria-label]="'Enquire about ' + item.name + '. ' + item.detail">
+          <span class="instrument-photo">
+            <img [src]="item.image" [alt]="item.name" loading="lazy" decoding="async" />
+          </span>
+          <span class="instrument-copy">
+            <small>{{ item.type }}</small>
+            <strong>{{ item.name }}</strong>
+            {{ item.detail }}
+          </span>
+          <span class="instrument-enquire">Enquire about this product <span aria-hidden="true">&nearr;</span></span>
+        </a>
+      } @empty {
+        <p role="status">No matching products. <button type="button" (click)="updateSearch('')">Clear search</button></p>
+      }
+    </div>
+    <a class="equipment-link" routerLink="/products" fragment="equipment">Browse life-saving and fire-fighting equipment &darr;</a>
+  </div>
+</section>
+
+<section id="equipment" class="products-section">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow">SAFETY EQUIPMENT</span>
+      <h2>Marine LSA, FFA & Safety Equipment</h2>
+      <p>
+        Explore our range of marine safety products for cargo
+        vessels, tankers, commercial ships and offshore applications.
+        Contact us for product availability, specifications and quotations.
+      </p>
+    </div>
+
+    <div class="product-grid">
+
+      @for (product of products; track product.name) {
+        <article marineTilt class="product-card">
+
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+            loading="lazy"
+          />
+
+          <div class="card-body">
+
+            <span class="tag">MARINE SAFETY EQUIPMENT</span>
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <ul class="product-list">
+              @for (item of product.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+
+            <a routerLink="/contact" [queryParams]="{product: product.name}" class="product-link">
+              Enquire Now →
+            </a>
+
+          </div>
+        </article>
+      }
+
+    </div>
+  </div>
+</section>

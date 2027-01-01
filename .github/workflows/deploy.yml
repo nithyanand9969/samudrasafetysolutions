@@ -44,7 +44,9 @@ jobs:
       - name: Verify Angular build
         run: |
           ls -la dist/sss_new/browser/
-          test -f dist/sss_new/browser/index.html
+          for page in index services/index about/index products/index contact/index; do
+            test -s "dist/sss_new/browser/$page.html"
+          done
 
           test -s dist/sss_new/browser/images/logo.jpeg
 

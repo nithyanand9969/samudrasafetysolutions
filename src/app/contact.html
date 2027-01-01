@@ -1,0 +1,158 @@
+<section id="contact" class="contact-section light">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow">SAMUDRA SAFETY SOLUTIONS</span>
+      <h1>Contact Us</h1>
+      <p>
+        Contact us about marine safety equipment or technical services.
+        Include the equipment model and vessel details, if available.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+
+        <h3>Samudra Safety Solutions</h3>
+
+        <p>
+          We welcome product enquiries, requests for quotations
+          and technical questions from ship owners, ship managers,
+          shipyards and marine industry professionals.
+        </p>
+
+        <div class="contact-item">
+          <strong>Address</strong>
+          <span>A106, Swaroop Orchid, Ganesh Nagar,<br />Badlapur West 421503, Maharashtra, India</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <a href="tel:+918530911502">+91 85309 11502</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:service@samudrasafetysolutions.com">
+            service&#64;samudrasafetysolutions.com
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Website</strong>
+          <a href="https://samudrasafetysolutions.com">
+            samudrasafetysolutions.com
+          </a>
+        </div>
+
+      </div>
+
+      <!-- ENQUIRY FORM -->
+      <form action="/contact.php" method="post" novalidate [attr.aria-busy]="sending()" (submit)="submitEnquiry($event)">
+
+        <h3>Send an Enquiry</h3>
+
+        <div class="form-grid">
+
+          <div>
+            <label for="name">Your Name *</label>
+            <input
+              id="name"
+              name="Name" maxlength="100"
+              type="text"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="company">Company Name</label>
+            <input
+              id="company"
+              name="Company" maxlength="150"
+              type="text"
+              placeholder="Company name"
+            />
+          </div>
+
+          <div>
+            <label for="email">Email Address *</label>
+            <input
+              id="email"
+              name="Email" maxlength="254"
+              type="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="phone">Contact Number</label>
+            <input
+              id="phone"
+              name="Phone" maxlength="40"
+              type="tel"
+              placeholder="Enter contact number"
+            />
+          </div>
+
+          <div class="full">
+            <label for="vessel">Vessel Name / Type</label>
+            <input
+              id="vessel"
+              name="Vessel" maxlength="150"
+              type="text"
+              placeholder="Enter vessel name or type"
+            />
+          </div>
+
+          <div class="full">
+            <label for="category">Enquiry Category *</label>
+
+            <select id="category" [value]="initialCategory" name="Category" required>
+              <option value="">Select category</option>
+              <option>LSA Equipment</option>
+              <option>FFA Equipment</option>
+              <option>Other Marine Safety Equipment</option>
+              <option>Marine Services</option>
+              <option>Calibration & Instrumentation</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="message">Your Requirements *</label>
+
+            <textarea
+              id="message" [value]="initialMessage"
+              name="Requirements" maxlength="4000"
+              placeholder="Please mention product, model, quantity, vessel details or service required..."
+              required>
+            </textarea>
+          </div>
+
+        </div>
+
+        <p class="note">We use your details to respond to your enquiry and email you a confirmation.</p>
+        <button type="submit" class="btn submit-btn" [disabled]="sending()">
+          @if (sending()) {
+            <span class="send-spinner" aria-hidden="true"></span> Sending...
+          } @else {
+            Send Enquiry
+          }
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+@if (toast(); as notice) {
+  <div class="enquiry-toast" [attr.data-kind]="notice.kind">
+    <span class="toast-icon" aria-hidden="true">{{ notice.kind === 'success' ? '✓' : '!' }}</span>
+    <p [attr.role]="notice.kind === 'success' ? 'status' : 'alert'">{{ notice.message }}</p>
+    <button type="button" aria-label="Dismiss notification" (click)="dismissToast()">&times;</button>
+  </div>
+}

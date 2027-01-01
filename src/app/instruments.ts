@@ -1,3 +1,5 @@
+export const categories = ['Gas Detectors', 'UTI', 'Gas Canisters'];
+
 export const instruments = [
   { name: 'Honeywell Sensepoint XCD', detail: 'Fixed gas detector', type: 'Fixed', image: 'images/catalog/product-1.jpeg' },
   { name: 'Honeywell Series 3000', detail: 'MKII & MKIII', type: 'Fixed', image: 'images/catalog/product-2.jpeg' },
@@ -26,3 +28,70 @@ export const instruments = [
   { name: 'Double Stage Regulator', detail: 'Two-stage pressure regulator for calibration gas cylinders. Include the cylinder valve type in your enquiry.', type: 'Gas Canisters', image: 'images/catalog/gas-canister-2.jpeg' },
   { name: 'Fixed Flow Regulator', detail: 'Calibration gas regulator with a preset flow rate. Specify the required flow and cylinder connection.', type: 'Gas Canisters', image: 'images/catalog/gas-canister-3.jpeg' },
 ] as const;
+
+export const equipment = [
+    {
+      "name": "Lifeboats & Launching Appliances",
+      "image": "images/LifeBoat and its launching applainces.jpg",
+      "description": "We support lifeboats and the launching gear used to lower them from the vessel. We also handle rescue boat enquiries.",
+      "items": [
+        "Cargo and tanker lifeboats",
+        "Launching appliances",
+        "Rigid, inflatable and fast rescue boats"
+      ]
+    },
+    {
+      "name": "Liferafts",
+      "image": "images/Life Rafts.jpg",
+      "description": "Inflatable liferafts provide sheltered flotation for crew after evacuation. Tell us the required capacity and launch arrangement.",
+      "items": [
+        "Throw-overboard liferafts",
+        "Davit-launched liferafts"
+      ]
+    },
+    {
+      "name": "Fire-Fighting Appliances",
+      "image": "images/Fire Fighting Applainces.jpg",
+      "description": "We supply and service portable extinguishers for onboard fire stations. Include the extinguisher type and cylinder capacity in your enquiry.",
+      "items": [
+        "Dry chemical powder extinguishers",
+        "Carbon dioxide extinguishers"
+      ]
+    },
+    {
+      "name": "Fire-Fighting Foam",
+      "image": "images/Fire fighting foam.jpg",
+      "description": "For marine foam concentrate enquiries, share the system model, required concentration and quantity so we can check compatibility.",
+      "items": [
+        "PFOS-free fire-fighting foam"
+      ]
+    },
+    {
+      "name": "Breathing & Escape Equipment",
+      "image": "images/Breathing and escape.webp",
+      "description": "We support breathing apparatus for firefighting teams and emergency escape devices for crew.",
+      "items": [
+        "Self-contained breathing apparatus (SCBA)",
+        "Emergency escape breathing devices (EEBD)"
+      ]
+    },
+    {
+      "name": "Personal Safety Equipment",
+      "image": "images/Personal Safety equipment.jpg",
+      "description": "Our range covers personal flotation, recovery and signalling equipment for crew and passengers.",
+      "items": [
+        "Life jackets and lights",
+        "Lifebuoys and immersion suits",
+        "Pyrotechnic signals"
+      ]
+    },
+    {
+      "name": "Ladders & Gangways",
+      "image": "images/Ladders and Gangways.png",
+      "description": "We help match boarding equipment to the vessel and its access points. Include the required length and mounting details.",
+      "items": [
+        "Marine ladders",
+        "Gangways"
+      ]
+    }
+  ];

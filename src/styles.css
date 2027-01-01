@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import './app/app.css';
 
 :root {
   --navy: #092b45;
@@ -47,7 +48,7 @@ input::placeholder, textarea::placeholder { color: #484848; }
   justify-content: space-between;
 }
 
-.catalog-heading h2 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); line-height: 1.12; margin: 8px 0; }
+.catalog-heading h1 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); line-height: 1.12; margin: 8px 0; }
 .catalog-heading p { font-size: 1.1rem; }
 .catalog-tools { margin: 32px 0 22px; }
 .filters { background: #dceaf0; padding: 5px; gap: 4px; border-radius: 10px; }

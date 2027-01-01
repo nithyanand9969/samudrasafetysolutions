@@ -1,6 +1,5 @@
-
 <!-- TOP BAR -->
-<div class="topbar">
+<div class="topbar" id="top">
   <div class="container topbar-content">
     <span>Marine Safety • LSA & FFA Equipment • Technical Services</span>
     <span><a href="tel:+918530911502">+91 85309 11502</a> | <a href="mailto:service@samudrasafetysolutions.com">service&#64;samudrasafetysolutions.com</a></span>
@@ -11,7 +10,7 @@
 <header>
   <div class="container nav">
 
-    <a class="brand" href="#home" (click)="closeMenu()">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
       <img class="brand-logo" src="images/logo.jpeg" alt="Samudra Safety Solutions" />
     </a>
 
@@ -23,378 +22,28 @@
     </button>
 
     <nav [class.open]="mobileMenuOpen()">
-      <a href="#home" (click)="closeMenu()">Home</a>
-      <a href="#services" (click)="closeMenu()">Services</a>
-      <a href="#about" (click)="closeMenu()">About Us</a>
-      <a href="#products" (click)="closeMenu()">Products</a>
-      <a href="#contact" class="nav-cta" (click)="closeMenu()">Contact Us</a>
+      @for (page of pages; track page.link) {
+        <a [routerLink]="page.link" [class.nav-cta]="page.link === '/contact'"
+           routerLinkActive="active" ariaCurrentWhenActive="page"
+           [routerLinkActiveOptions]="pageMatch" (click)="closeMenu()">{{ page.name }}</a>
+      }
     </nav>
 
   </div>
 </header>
 
 <main>
-
-  <!-- HOME -->
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-content">
-
-        <span class="eyebrow">
-          YOUR MARINE SAFETY PARTNER
-        </span>
-
-        <h1>
-          Marine Safety Equipment &amp; Services
-        </h1>
-
-        <p>
-          Supporting the maritime industry with Life-Saving
-          Appliances (LSA), Fire-Fighting Appliances (FFA),
-          marine safety equipment and technical services.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#products" class="btn">Explore Products</a>
-          <a href="#contact" class="btn-outline">Send an Enquiry</a>
-        </div>
-
-      </div>
-      <app-marine-scene />
-    </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section id="products" class="catalog">
-    <div class="container">
-      <div class="catalog-heading">
-        <div>
-          <span class="eyebrow">OUR PRODUCTS</span>
-          <h2>Gas Detectors, UTI &amp; Gas Canisters</h2>
-          <p>For marine and industrial applications</p>
-        </div>
-        <a href="#contact" class="btn">Contact for Product Enquiry &rarr;</a>
-      </div>
-      <div class="catalog-tools">
-        <div class="filters" role="group" aria-label="Product categories">
-          @for (category of categories; track category) {
-            <button type="button" [attr.aria-pressed]="category === activeCategory()"
-                    (click)="selectCategory(category)">{{ category }}</button>
-          }
-        </div>
-        <input #searchField type="search" aria-label="Search current category"
-               placeholder="Search products or models" [value]="search()"
-               (input)="updateSearch(searchField.value)" />
-      </div>
-      <div class="instruments">
-        @for (item of visibleInstruments(); track item.name) {
-          <a marineTilt class="instrument" href="#contact"
-             (click)="enquire(item.name, messageField, categoryField)"
-             [attr.aria-label]="'Enquire about ' + item.name + '. ' + item.detail">
-            <span class="instrument-photo">
-              <img [src]="item.image" [alt]="item.name" loading="lazy" decoding="async" />
-            </span>
-            <span class="instrument-copy">
-              <small>{{ item.type }}</small>
-              <strong>{{ item.name }}</strong>
-              {{ item.detail }}
-            </span>
-            <span class="instrument-enquire">Enquire about this product <span aria-hidden="true">&nearr;</span></span>
-          </a>
-        } @empty {
-          <p role="status">No matching products. <button type="button" (click)="updateSearch('')">Clear search</button></p>
-        }
-      </div>
-      <a class="equipment-link" href="#equipment">Browse life-saving and fire-fighting equipment &darr;</a>
-    </div>
-  </section>
-
-  <section id="equipment" class="products-section">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow">SAFETY EQUIPMENT</span>
-        <h2>Marine LSA, FFA & Safety Equipment</h2>
-        <p>
-          Explore our range of marine safety products for cargo
-          vessels, tankers, commercial ships and offshore applications.
-          Contact us for product availability, specifications and quotations.
-        </p>
-      </div>
-
-      <div class="product-grid">
-
-        @for (product of products; track product.name) {
-          <article marineTilt class="product-card">
-
-            <img
-              [src]="product.image"
-              [alt]="product.name"
-              loading="lazy"
-            />
-
-            <div class="card-body">
-
-              <span class="tag">MARINE SAFETY EQUIPMENT</span>
-
-              <h3>{{ product.name }}</h3>
-
-              <p>{{ product.description }}</p>
-
-              <ul class="product-list">
-                @for (item of product.items; track item) {
-                  <li>{{ item }}</li>
-                }
-              </ul>
-
-              <a href="#contact" class="product-link">
-                Enquire Now →
-              </a>
-
-            </div>
-          </article>
-        }
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="services-section light">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow">WHAT WE DO</span>
-        <h2>Marine Services & Technical Support</h2>
-
-        <p>
-          Our team inspects and maintains marine safety equipment and provides onboard technical support.
-          Service scope is subject to equipment type, competence
-          and applicable approvals.
-        </p>
-      </div>
-
-      <div class="service-grid">
-
-        @for (service of services; track service.name) {
-          <div marineTilt class="service-card">
-
-            <div class="service-icon" aria-hidden="true">{{ service.icon }}</div>
-
-            <h3>{{ service.name }}</h3>
-
-            <p>{{ service.description }}</p>
-
-          </div>
-        }
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT US -->
-  <section id="about" class="about-section">
-    <div class="container">
-
-      <div class="about-wrap">
-
-        <img class="about-image" src="images/Life Rafts.jpg" alt="Covered liferaft at sea" loading="lazy" />
-
-        <div class="about-copy">
-
-          <span class="eyebrow">ABOUT SAMUDRA SAFETY SOLUTIONS</span>
-
-          <h2>
-            About Us
-          </h2>
-
-          <p>
-            Samudra Safety Solutions is a newly established marine safety service
-            company. Our team brings over 10 years of individual industry experience
-            gained through hands-on work with established marine safety organisations.
-          </p>
-
-          <p>
-            We specialise in Life-Saving Appliances (LSA) and Fire-Fighting
-            Appliances (FFA). We inspect, service, maintain and test marine
-            safety equipment and provide certification support.
-          </p>
-
-          <p>
-            We are committed to reliable, efficient service that meets applicable
-            international maritime regulations and industry standards.
-          </p>
-
-          <a href="#contact" class="btn about-btn">
-            Contact Us
-          </a>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section light">
-    <div class="container">
-
-      <div class="section-head">
-        <span class="eyebrow">CONTACT US</span>
-        <h2>Let's Discuss Your Marine Requirements</h2>
-        <p>
-          Contact us about marine safety equipment or technical services.
-          Include the equipment model and vessel details, if available.
-        </p>
-      </div>
-
-      <div class="contact-grid">
-
-        <div class="contact-info">
-
-          <h3>Samudra Safety Solutions</h3>
-
-          <p>
-            We welcome product enquiries, requests for quotations
-            and technical questions from ship owners, ship managers,
-            shipyards and marine industry professionals.
-          </p>
-
-          <div class="contact-item">
-            <strong>Address</strong>
-            <span>A106, Swaroop Orchid, Ganesh Nagar,<br />Badlapur West 421503, Maharashtra, India</span>
-          </div>
-
-          <div class="contact-item">
-            <strong>Phone</strong>
-            <a href="tel:+918530911502">+91 85309 11502</a>
-          </div>
-
-          <div class="contact-item">
-            <strong>Email</strong>
-            <a href="mailto:service@samudrasafetysolutions.com">
-              service&#64;samudrasafetysolutions.com
-            </a>
-          </div>
-
-          <div class="contact-item">
-            <strong>Website</strong>
-            <a href="https://samudrasafetysolutions.com">
-              samudrasafetysolutions.com
-            </a>
-          </div>
-
-        </div>
-
-        <!-- ENQUIRY FORM -->
-        <form action="/contact.php" method="post" novalidate [attr.aria-busy]="sending()" (submit)="submitEnquiry($event)">
-
-          <h3>Send an Enquiry</h3>
-
-          <div class="form-grid">
-
-            <div>
-              <label for="name">Your Name *</label>
-              <input
-                id="name"
-                name="Name" maxlength="100"
-                type="text"
-                placeholder="Enter your name"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="company">Company Name</label>
-              <input
-                id="company"
-                name="Company" maxlength="150"
-                type="text"
-                placeholder="Company name"
-              />
-            </div>
-
-            <div>
-              <label for="email">Email Address *</label>
-              <input
-                id="email"
-                name="Email" maxlength="254"
-                type="email"
-                placeholder="Enter your email"
-                required
-              />
-            </div>
-
-            <div>
-              <label for="phone">Contact Number</label>
-              <input
-                id="phone"
-                name="Phone" maxlength="40"
-                type="tel"
-                placeholder="Enter contact number"
-              />
-            </div>
-
-            <div class="full">
-              <label for="vessel">Vessel Name / Type</label>
-              <input
-                id="vessel"
-                name="Vessel" maxlength="150"
-                type="text"
-                placeholder="Enter vessel name or type"
-              />
-            </div>
-
-            <div class="full">
-              <label for="category">Enquiry Category *</label>
-
-              <select #categoryField id="category" name="Category" required>
-                <option value="">Select category</option>
-                <option>LSA Equipment</option>
-                <option>FFA Equipment</option>
-                <option>Other Marine Safety Equipment</option>
-                <option>Marine Services</option>
-                <option>Calibration & Instrumentation</option>
-              </select>
-            </div>
-
-            <div class="full">
-              <label for="message">Your Requirements *</label>
-
-              <textarea
-                #messageField id="message"
-                name="Requirements" maxlength="4000"
-                placeholder="Please mention product, model, quantity, vessel details or service required..."
-                required>
-              </textarea>
-            </div>
-
-          </div>
-
-          <p class="note">We use your details to respond to your enquiry and email you a confirmation.</p>
-          <button type="submit" class="btn submit-btn" [disabled]="sending()">
-            @if (sending()) {
-              <span class="send-spinner" aria-hidden="true"></span> Sending...
-            } @else {
-              Send Enquiry
-            }
-          </button>
-
-        </form>
-
-      </div>
-    </div>
-  </section>
-
+  <router-outlet />
 </main>
 
 <footer id="sitemap">
   <div class="container">
     <div class="footer-intro">
-      <a class="footer-brand" href="#home">
+      <a class="footer-brand" routerLink="/">
         <img src="images/logo.jpeg" alt="" width="66" height="80" loading="lazy" />
         <span>Samudra <small>Safety Solutions</small></span>
       </a>
-      <a href="#contact" class="btn">Send an Enquiry <span aria-hidden="true">&nearr;</span></a>
+      <a routerLink="/contact" class="btn">Send an Enquiry <span aria-hidden="true">&nearr;</span></a>
     </div>
 
     <div class="footer-grid">
@@ -405,18 +54,16 @@
       </div>
       <div role="navigation" aria-label="Site map">
         <h3>Site map</h3>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About Us</a>
-        <a href="#products">Products</a>
-        <a href="#contact">Contact Us</a>
+        @for (page of pages; track page.link) {
+          <a [routerLink]="page.link">{{ page.name }}</a>
+        }
       </div>
       <div role="navigation" aria-label="Product links">
         <h3>Our products</h3>
         @for (category of categories; track category) {
-          <a href="#products" (click)="selectCategory(category)">{{ category }}</a>
+          <a routerLink="/products" [queryParams]="{category: category}">{{ category }}</a>
         }
-        <a href="#equipment">Safety Equipment</a>
+        <a routerLink="/products" fragment="equipment">Safety Equipment</a>
       </div>
       <div class="footer-address">
         <h3>Our office</h3>
@@ -429,16 +76,7 @@
     <div class="footer-base">
       <span>&copy; {{ currentYear }} Samudra Safety Solutions. All rights reserved.</span>
       <a href="sitemap.xml">XML Sitemap</a>
-      <a href="#home">Back to top &uarr;</a>
+      <a [routerLink]="[]" queryParamsHandling="preserve" fragment="top">Back to top &uarr;</a>
     </div>
   </div>
 </footer>
-
-@if (toast(); as notice) {
-  <div class="enquiry-toast" [attr.data-kind]="notice.kind">
-    <span class="toast-icon" aria-hidden="true">{{ notice.kind === 'success' ? '✓' : '!' }}</span>
-    <p [attr.role]="notice.kind === 'success' ? 'status' : 'alert'">{{ notice.message }}</p>
-    <button type="button" aria-label="Dismiss notification" (click)="dismissToast()">&times;</button>
-  </div>
-}
-<router-outlet />

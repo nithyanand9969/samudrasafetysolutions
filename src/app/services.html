@@ -1,0 +1,32 @@
+<section id="services" class="services-section light">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="eyebrow">WHAT WE DO</span>
+      <h1>Marine Services & Technical Support</h1>
+
+      <p>
+        Our team inspects and maintains marine safety equipment and provides onboard technical support.
+        Service scope is subject to equipment type, competence
+        and applicable approvals.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      @for (service of services; track service.name) {
+        <div marineTilt class="service-card">
+
+          <div class="service-icon" aria-hidden="true">{{ service.icon }}</div>
+
+          <h3>{{ service.name }}</h3>
+
+          <p>{{ service.description }}</p>
+
+        </div>
+      }
+
+    </div>
+    <div class="page-action"><a routerLink="/contact" class="btn">Request a Service</a></div>
+  </div>
+</section>
