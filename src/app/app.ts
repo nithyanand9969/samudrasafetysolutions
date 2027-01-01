@@ -1,3 +1,4 @@
+import { instruments } from './instruments';
 
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { MarineTilt } from './marine-tilt';
@@ -100,32 +101,14 @@ export class App {
     }
     this.searchTimer = setTimeout(() => this.filterText.set(value), 250);
   }
-  protected readonly instruments = [
-    ['Honeywell Sensepoint XCD', 'Fixed gas detector', 'Fixed'],
-    ['Honeywell Series 3000', 'MKII & MKIII', 'Fixed'],
-    ['Honeywell Searchpoint Optima Plus', 'Point infrared gas detector', 'Fixed'],
-    ['Honeywell Sensepoint XCD RTD', 'Fixed gas detector', 'Fixed'],
-    ['Honeywell RAEGuard 3', 'Fixed gas detector', 'Fixed'],
-    ['Honeywell RAEGuard 2 PID', 'Fixed gas detector', 'Fixed'],
-    ['Honeywell Searchline Excel', 'Open path infrared gas detector', 'Fixed'],
-    ['Honeywell SP1102', 'SP-1102 fixed gas detector', 'Fixed'],
-    ['Honeywell BW Solo', 'Model BWS', 'Portable'],
-    ['Honeywell Max XT II', 'Model XT-XWHM-Y-EU', 'Portable'],
-    ['Honeywell BW MicroClip', 'Portable 4-gas detector', 'Portable'],
-    ['Honeywell BW Flex', 'BW Flex / MCXL', 'Portable'],
-    ['Riken Keiki GX-3R', 'GX-3R', 'Portable'],
-    ['Riken Keiki GX-3R Pro', 'GX-3R Pro', 'Portable'],
-    ['Honeywell O₂ Sensor Series', 'High-accuracy oxygen sensor', 'Sensor'],
-    ['UTI gauges', 'For ullage, temperature and interface measurements. Include the tank connection and tape length in your enquiry.', 'UTI'],
-    ['Gas canisters', 'For calibration enquiries, include the gas mixture, concentration, cylinder size and quantity.', 'Gas Canisters'],
-  ];
 
   protected readonly visibleInstruments = computed(() => {
-    const query = this.filterText().trim().toLowerCase().replaceAll('₂', '2');
-    return this.instruments.filter(([name, detail, type]) => {
+    const normalize = (value: string) => value.toLowerCase().replaceAll('₂', '2');
+    const words = normalize(this.filterText()).trim().split(/\s+/);
+    return instruments.filter(({name, detail, type}) => {
       const category = ['Fixed', 'Portable', 'Sensor'].includes(type) ? 'Gas Detectors' : type;
-      return category === this.activeCategory() &&
-        [name, detail, type].join(' ').toLowerCase().replaceAll('₂', '2').includes(query);
+      const text = normalize([name, detail, type].join(' '));
+      return category === this.activeCategory() && words.every(word => text.includes(word));
     });
   });
 
