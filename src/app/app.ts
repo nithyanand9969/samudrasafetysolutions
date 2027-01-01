@@ -73,7 +73,7 @@ export class App {
       } else if (response.status === 422 || response.status === 429) {
         this.notify('warning', result.message);
       } else {
-        this.notify('error', 'Unable to save your enquiry. Please email info@samudrasafetysolutions.com or call us.');
+        this.notify('error', 'Unable to save your enquiry. Please email service@samudrasafetysolutions.com or call us.');
       }
     } catch {
       this.notify('error', 'We could not confirm receipt. Please contact us by email or phone.');
