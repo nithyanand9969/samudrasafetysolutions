@@ -7,25 +7,40 @@
 </div>
 
 <!-- HEADER -->
-<header>
+<header #header (keydown.escape)="dismissMenu(menuButton)"
+        (focusout)="onHeaderBlur($event, header)">
   <div class="container nav">
 
     <a class="brand" routerLink="/" (click)="closeMenu()">
       <img class="brand-logo" src="images/logo.jpeg" alt="Samudra Safety Solutions" />
     </a>
 
-    <button
-      class="menu-toggle"
+    <a class="mobile-call" href="tel:+918530911502" (click)="closeMenu()" aria-label="Call Samudra Safety Solutions">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2-2-5Z" stroke-linejoin="round"/>
+      </svg>
+      Call
+    </a>
+    <button #menuButton type="button" class="menu-toggle"
       (click)="toggleMenu()"
-      [attr.aria-expanded]="mobileMenuOpen()" aria-label="Toggle navigation">
-      ☰
+      [attr.aria-expanded]="mobileMenuOpen()" aria-controls="primary-menu">
+      <span class="menu-lines" aria-hidden="true"></span>
+      {{ mobileMenuOpen() ? 'Close' : 'Menu' }}
     </button>
 
-    <nav [class.open]="mobileMenuOpen()">
+    @if (mobileMenuOpen()) {
+      <div class="menu-shade" aria-hidden="true" (pointerdown)="$event.preventDefault()"
+           (click)="dismissMenu(menuButton)"></div>
+    }
+    <nav id="primary-menu" aria-label="Main navigation" [class.open]="mobileMenuOpen()">
       @for (page of pages; track page.link) {
         <a [routerLink]="page.link" [class.nav-cta]="page.link === '/contact'"
            routerLinkActive="active" ariaCurrentWhenActive="page"
-           [routerLinkActiveOptions]="pageMatch" (click)="closeMenu()">{{ page.name }}</a>
+           [routerLinkActiveOptions]="pageMatch" (click)="closeMenu()">
+          <svg class="page-icon" viewBox="0 0 24 24" width="21" height="21" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path [attr.d]="page.icon"/>
+          </svg>{{ page.name }}</a>
       }
     </nav>
 

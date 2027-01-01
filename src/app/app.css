@@ -83,16 +83,7 @@ nav a:hover {
   cursor: pointer;
 }
 
-.menu-toggle {
-  display: none;
-  background: var(--navy);
-  color: white;
-  border: 0;
-  border-radius: 5px;
-  padding: 9px 12px;
-  font-size: 20px;
-  cursor: pointer;
-}
+.mobile-call, .menu-toggle, .page-icon, .menu-shade { display: none; }
 
 /* HERO */
 
@@ -515,42 +506,6 @@ textarea {
 
 /* MOBILE */
 @media(max-width: 650px) {
-  .topbar-content {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .brand-logo { height: 78px; }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: white;
-    padding: 18px 5%;
-    box-shadow: 0 12px 18px rgba(0,0,0,.1);
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  nav a {
-    padding: 8px 0;
-  }
-
-  .nav-cta {
-    text-align: center;
-  }
-
   section {
     padding: 58px 0;
   }
@@ -574,3 +529,95 @@ textarea {
 nav a.active { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
 .page-action { text-align: center; margin-top: 32px; }
 main { min-height: 55vh; }
+
+@media (max-width: 760px) {
+  .topbar { display: none; }
+  html { scroll-padding-top: 82px; }
+  header { border-bottom: 1px solid #dce7ed; }
+  .nav { min-height: 72px; gap: 10px; }
+  .brand-logo { height: 66px; }
+  .mobile-call, .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .mobile-call { margin-left: auto; background: #eaf5fa; color: #054d69; }
+  .menu-toggle { background: var(--navy); color: white; min-width: 100px; }
+  .menu-lines, .menu-lines::before, .menu-lines::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: white;
+    border-radius: 3px;
+  }
+  .menu-lines { position: relative; }
+  .menu-lines::before, .menu-lines::after { content: ''; position: absolute; }
+  .menu-lines::before { transform: translateY(-6px); }
+  .menu-lines::after { transform: translateY(6px); }
+  [aria-expanded=true] .menu-lines { background: transparent; }
+  [aria-expanded=true] .menu-lines::before { transform: rotate(45deg); }
+  [aria-expanded=true] .menu-lines::after { transform: rotate(-45deg); }
+  .menu-shade {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - 72px);
+    background: #03192f80;
+    backdrop-filter: blur(4px);
+  }
+  body:has(#primary-menu.open) { overflow: hidden; }
+  #primary-menu {
+    display: none;
+    position: absolute;
+    right: 4%;
+    top: calc(100% + 10px);
+    width: min(92%, 410px);
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 18px 48px #03192f38;
+    gap: 4px;
+  }
+  #primary-menu.open { display: grid; }
+  #primary-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 12px 16px;
+    border-radius: 11px;
+    gap: 14px;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .page-icon { display: block; color: #126685; }
+  #primary-menu a::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    margin-left: auto;
+  }
+  #primary-menu a.active { background: #eaf5fa; box-shadow: inset 4px 0 #087ca7; }
+  #primary-menu a.nav-cta { margin-top: 5px; color: var(--navy); background: var(--orange); }
+  #primary-menu .nav-cta .page-icon { color: inherit; }
+  #primary-menu .nav-cta.active { box-shadow: inset 4px 0 var(--navy); }
+  #primary-menu a:active { background: #d9eff8; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .menu-lines::before, .menu-lines::after { transition: transform .2s; }
+  #primary-menu.open { animation: menu-in .2s ease-out; transform-origin: top right; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+}

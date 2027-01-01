@@ -20,6 +20,34 @@ describe('App', () => {
       .compileComponents();
   });
 
+  it('opens the mobile menu and dismisses it on Escape, outside click and navigation', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const toggle = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    const menu = root.querySelector<HTMLElement>('#primary-menu')!;
+    const open = () => {
+      toggle.click();
+      fixture.detectChanges();
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(menu.classList.contains('open')).toBe(true);
+    };
+    expect(menu.querySelectorAll('a')).toHaveLength(5);
+    open();
+    menu.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    open();
+    root.querySelector<HTMLElement>('.menu-shade')!.click();
+    fixture.detectChanges();
+    expect(menu.classList.contains('open')).toBe(false);
+    open();
+    menu.querySelector('a')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.menu-shade')).toBeNull();
+  });
+
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
