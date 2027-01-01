@@ -119,6 +119,17 @@ describe('App', () => {
     expect(root.querySelector('.enquiry-toast')).toBeNull();
   });
 
+  it('links the landing page to all sections and product categories', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const links = Array.from(root.querySelectorAll('a'), a => a.getAttribute('href'));
+    for (const path of ['/services', '/about', '/products', '/contact', '/products?category=UTI', '/products#equipment']) {
+      expect(links).toContain(path);
+    }
+    expect(root.querySelectorAll('section').length).toBe(5);
+  });
+
   it('should render title', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();

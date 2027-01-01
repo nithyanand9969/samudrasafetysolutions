@@ -1,0 +1,31 @@
+.overview { color: #000; padding: clamp(44px, 6vw, 80px) 0; }
+.overview .eyebrow { color: #075e77; }
+h2 { font-size: clamp(27px, 3vw, 38px); line-height: 1.16; margin: 10px 0 18px; }
+.split { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(32px, 6vw, 88px); }
+.more { display: inline-block; color: #005d80; font-weight: 700; padding: 8px 0; }
+.more:hover, .actions a:last-child:hover { text-decoration: underline; text-underline-offset: 4px; }
+dt { font-size: 18px; font-weight: 700; }
+dt::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--orange); margin-right: 12px; }
+dd { padding-left: 22px; margin-top: 4px; }
+dd + dt { margin-top: 18px; border-top: 1px solid #dbe6ea; padding-top: 18px; }
+.story img { width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: 15px; box-shadow: var(--shadow); }
+.story p { margin-bottom: 12px; }
+.heading-row, .actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.collections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.collections a { border: 1px solid #dae6ec; padding: 14px 14px 22px; border-radius: 14px; font-size: 15px; line-height: 1.5; }
+.collections img { width: 100%; height: 164px; object-fit: contain; border-radius: 8px; }
+.collections strong { display: flex; justify-content: space-between; margin: 18px 0 6px; font-size: 18px; }
+.collections span { color: #005d80; }
+.reach { background: linear-gradient(110deg,#062a41,#075569); color: white; }
+.reach .eyebrow { color: #96e6f8; }
+.actions { font-weight: 700; gap: 22px; }
+@media(max-width: 900px) {
+  .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: 1fr; }
+  .heading-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .actions { margin-top: 20px; }
+}
+@media(max-width: 540px) {
+  .collections { grid-template-columns: 1fr; }
+  .collections img { height: 135px; }
+}
