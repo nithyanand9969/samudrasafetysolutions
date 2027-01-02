@@ -48,6 +48,24 @@ describe('App', () => {
     expect(root.querySelector('.menu-shade')).toBeNull();
   });
 
+  it('navigates to Services when its header link is selected', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const root = fixture.nativeElement as HTMLElement;
+    const toggle = root.querySelector<HTMLButtonElement>('.menu-toggle')!;
+
+    toggle.click();
+    fixture.detectChanges();
+    root.querySelector<HTMLAnchorElement>('#primary-menu a[href="/services"]')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/services');
+    expect(root.querySelector('main h1')?.textContent).toContain('Marine Services');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;

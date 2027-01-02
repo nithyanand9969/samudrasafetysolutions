@@ -35,6 +35,7 @@ header {
 }
 
 .nav {
+  position: relative;
   min-height: 76px;
   display: flex;
   align-items: center;
@@ -567,6 +568,7 @@ main { min-height: 55vh; }
     display: block;
     position: absolute;
     inset: 100% 0 auto;
+    z-index: 1;
     height: calc(100dvh - 72px);
     background: #03192f80;
     backdrop-filter: blur(4px);
@@ -575,7 +577,8 @@ main { min-height: 55vh; }
   #primary-menu {
     display: grid;
     position: absolute;
-    right: 4%;
+    z-index: 2;
+    right: 0;
     top: calc(100% + 10px);
     width: min(92%, 410px);
     max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
@@ -631,4 +634,38 @@ main { min-height: 55vh; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   #primary-menu { transition: none; }
+}
+
+@keyframes service-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-page-animate {
+    animation: service-rise .55s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .service-grid .service-page-animate:nth-child(2),
+  .service-equipment-grid .service-page-animate:nth-child(2) { animation-delay: 70ms; }
+  .service-grid .service-page-animate:nth-child(3),
+  .service-equipment-grid .service-page-animate:nth-child(3) { animation-delay: 140ms; }
+  .service-grid .service-page-animate:nth-child(4),
+  .service-equipment-grid .service-page-animate:nth-child(4) { animation-delay: 210ms; }
+  .service-grid .service-page-animate:nth-child(5),
+  .service-equipment-grid .service-page-animate:nth-child(5) { animation-delay: 280ms; }
+  .service-equipment-grid .service-page-animate:nth-child(6) { animation-delay: 350ms; }
+
+  .service-image-card img { transition: transform .35s ease; }
+  .service-image-card:hover img { transform: scale(1.035); }
+
+  @supports (animation-timeline: view()) {
+    .services-section .service-page-animate {
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }
