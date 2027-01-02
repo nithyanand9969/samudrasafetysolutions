@@ -7,30 +7,6 @@ import { MarineTilt } from './marine-tilt';
   templateUrl: './services.html',
 })
 export class ServicesPage {
-  protected readonly classApprovals = [
-    'ABS', 'BV', 'DNV', 'IRS', 'KR', 'LR', 'NKK', 'RINA'
-  ];
-
-  protected readonly flagApprovals = [
-    'India', 'Panama', 'Liberia', 'The Bahamas'
-  ];
-
-  protected readonly manufacturers = [
-    'Zhenjiang Hengxin Equipment Co., Ltd.',
-    'Ningbo Asia F.R.P. Boat Manufacturing Co., Ltd.',
-    'Jiangsu Jiayoan Marine Equipment Co., Ltd.',
-    'Jiangyin Shi Beihai LSA Co., Ltd.',
-    'Jiangyin Wolong F.R.P. Boat Manufacturing',
-    'West Marine Eng. / Zhenjiang West Marine',
-    'Qingdao Beihai Boatbuilding Co., Ltd.',
-    'Wuxi Wenjiao G.F.R.P Factory',
-    'Zhejiang Wantong Heavy Industry Co., Ltd.'
-  ];
-
-  protected readonly liferaftStations = [
-    'Mumbai', 'Kochi', 'Kandla', 'Kolkata'
-  ];
-
   protected readonly fireEquipment = [
     'Fire Extinguishers',
     'Fixed CO₂ Systems',
