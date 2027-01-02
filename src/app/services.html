@@ -69,38 +69,72 @@
       </div>
     </div>
 
-    <div class="mt-10 rounded-xl border border-slate-200 bg-white p-6 text-black md:p-9">
-      <h2 class="mb-5 text-2xl">Inspection &amp; Calibration</h2>
-      <div class="grid gap-6 md:grid-cols-3">
-        <div>
-          <h3>Pressure &amp; Temperature</h3>
-          <ul class="list-disc space-y-2 pl-5 marker:text-sky-700">
-            <li>Pressure gauges and transmitters</li>
-            <li>Temperature sensors</li>
-            <li>Pressure and temperature calibrators</li>
-          </ul>
+    <div class="mt-12 space-y-6">
+      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="grid lg:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.2fr)]">
+          <div class="flex min-h-56 items-center justify-center bg-slate-50 p-5 sm:min-h-72 lg:min-h-full">
+            <img
+              src="images/Calibration%20Services.jpg"
+              alt="Marine gas detection and calibration instruments"
+              class="h-full max-h-80 w-full rounded-xl object-contain"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="p-6 sm:p-8 lg:p-10">
+            <span class="text-sm font-bold uppercase tracking-[0.16em] text-sky-800">Marine instrument services</span>
+            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">Inspection &amp; Calibration</h2>
+            <p class="mt-3 text-slate-700">Inspection and calibration support for marine instruments and monitoring systems.</p>
+
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">
+              <div class="rounded-xl bg-slate-50 p-5">
+                <h3 class="text-lg font-bold text-slate-900">Pressure &amp; Temperature</h3>
+                <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-700 marker:text-sky-700">
+                  <li>Pressure gauges and transmitters</li>
+                  <li>Temperature sensors</li>
+                  <li>Pressure and temperature calibrators</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-5">
+                <h3 class="text-lg font-bold text-slate-900">Gas Detection &amp; Tank Gauging</h3>
+                <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-700 marker:text-sky-700">
+                  <li>Portable gas detectors</li>
+                  <li>Fixed gas detection systems</li>
+                  <li>UTI tapes</li>
+                </ul>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-5 sm:col-span-2">
+                <h3 class="text-lg font-bold text-slate-900">Environmental Monitoring</h3>
+                <ul class="mt-3 grid gap-x-6 gap-y-2 list-disc pl-5 text-slate-700 marker:text-sky-700 sm:grid-cols-2">
+                  <li>Oily water separator systems and 15 ppm bilge alarm monitors</li>
+                  <li>Oil discharge monitoring equipment (ODME) systems</li>
+                  <li>Vapour monitoring systems</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <h3>Gas Detection &amp; Tank Gauging</h3>
-          <ul class="list-disc space-y-2 pl-5 marker:text-sky-700">
-            <li>Portable gas detectors</li>
-            <li>Fixed gas detection systems</li>
-            <li>Ullage, temperature and interface (UTI) tapes</li>
-          </ul>
+      </section>
+
+      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(240px,0.9fr)]">
+          <div class="p-6 sm:p-8 lg:p-10">
+            <span class="text-sm font-bold uppercase tracking-[0.16em] text-sky-800">Fire detection systems</span>
+            <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">Inspection &amp; Functional Testing</h2>
+            <p class="mt-3 text-slate-700">Inspection and functional testing of onboard fire alarm and smoke detection systems.</p>
+            <a routerLink="/contact" class="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-sky-900 px-5 py-3 font-bold text-white hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-900">
+              Request an inspection
+            </a>
+          </div>
+          <img
+            src="images/Fire%20Fighting%20Applainces.jpg"
+            alt="Marine fire extinguishers and fire-fighting appliances"
+            class="h-56 w-full object-cover sm:h-72 lg:h-full lg:min-h-80"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <div>
-          <h3>Environmental Monitoring</h3>
-          <ul class="list-disc space-y-2 pl-5 marker:text-sky-700">
-            <li>Oily water separator systems, including 15 ppm bilge alarm monitors</li>
-            <li>Oil discharge monitoring equipment (ODME) systems</li>
-            <li>Vapour monitoring systems</li>
-          </ul>
-        </div>
-      </div>
-      <div class="mt-7 border-t border-slate-200 pt-6">
-        <h2 class="mb-2 text-2xl">Inspection &amp; Functional Testing</h2>
-        <p>We inspect and test the operation of onboard fire alarm and smoke detection systems.</p>
-      </div>
+      </section>
     </div>
     <aside class="mt-8 rounded-xl border-l-4 border-cyan-600 bg-white p-6 text-slate-700 shadow-sm md:p-8"
            aria-labelledby="equipment-checks-title">
