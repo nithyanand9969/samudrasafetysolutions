@@ -48,20 +48,29 @@
       <div class="grid gap-8 lg:grid-cols-2">
         <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
           <h2 class="text-2xl font-bold text-slate-900">Cargo Gear Testing and Certification</h2>
-          <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-slate-700 marker:text-sky-700">
-            <li>Annual thorough examination of lifting appliances and loose gear as per Dock Workers (Safety, Health and Welfare) Rules, 1990.</li>
-            <li>5 yearly load test and certification as per Dock Workers (Safety, Health and Welfare) Rules, 1990.</li>
-            <li>Mumbai Port, JNPT and all minor ports of India.</li>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan-100 text-xs font-bold text-sky-900" aria-hidden="true">✓</span>
+              <span>Annual thorough examination of lifting appliances and loose gear as per Dock Workers (Safety, Health and Welfare) Rules, 1990.</span>
+            </li>
+            <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan-100 text-xs font-bold text-sky-900" aria-hidden="true">✓</span>
+              <span>5 yearly load test and certification as per Dock Workers (Safety, Health and Welfare) Rules, 1990.</span>
+            </li>
+            <li class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan-100 text-xs font-bold text-sky-900" aria-hidden="true">✓</span>
+              <span>Mumbai Port, JNPT and all minor ports of India.</span>
+            </li>
           </ul>
         </section>
 
         <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
           <h2 class="text-2xl font-bold text-slate-900">Inspection, Certification &amp; Servicing of Fire Fighting Equipment</h2>
-          <ul class="mt-5 grid gap-x-6 gap-y-2 text-slate-700 sm:grid-cols-2">
+          <ul class="mt-5 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
             @for (equipment of fireEquipment; track equipment) {
-              <li class="flex gap-3 border-b border-slate-100 py-2">
-                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span>
-                <span>{{ equipment }}</span>
+              <li class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 leading-relaxed">
+                <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cyan-100 text-xs font-bold text-sky-900" aria-hidden="true">✓</span>
+                <span class="min-w-0">{{ equipment }}</span>
               </li>
             }
           </ul>
@@ -89,26 +98,44 @@
             <div class="mt-6 grid gap-5 sm:grid-cols-2">
               <div class="rounded-xl bg-slate-50 p-5">
                 <h3 class="text-lg font-bold text-slate-900">Pressure &amp; Temperature</h3>
-                <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-700 marker:text-sky-700">
-                  <li>Pressure gauges and transmitters</li>
-                  <li>Temperature sensors</li>
-                  <li>Pressure and temperature calibrators</li>
+                <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Pressure gauges and transmitters</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Temperature sensors</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Pressure and temperature calibrators</span>
+                  </li>
                 </ul>
               </div>
               <div class="rounded-xl bg-slate-50 p-5">
                 <h3 class="text-lg font-bold text-slate-900">Gas Detection &amp; Tank Gauging</h3>
-                <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-700 marker:text-sky-700">
-                  <li>Portable gas detectors</li>
-                  <li>Fixed gas detection systems</li>
-                  <li>UTI tapes</li>
+                <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Portable gas detectors</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Fixed gas detection systems</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>UTI tapes</span>
+                  </li>
                 </ul>
               </div>
               <div class="rounded-xl bg-slate-50 p-5 sm:col-span-2">
                 <h3 class="text-lg font-bold text-slate-900">Environmental Monitoring</h3>
-                <ul class="mt-3 grid gap-x-6 gap-y-2 list-disc pl-5 text-slate-700 marker:text-sky-700 sm:grid-cols-2">
-                  <li>Oily water separator systems and 15 ppm bilge alarm monitors</li>
-                  <li>Oil discharge monitoring equipment (ODME) systems</li>
-                  <li>Vapour monitoring systems</li>
+                <ul class="mt-3 grid gap-2 text-sm leading-relaxed text-slate-700 sm:grid-cols-2">
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Oily water separator systems and 15 ppm bilge alarm monitors</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Oil discharge monitoring equipment (ODME) systems</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                    <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-600" aria-hidden="true"></span><span>Vapour monitoring systems</span>
+                  </li>
                 </ul>
               </div>
             </div>
